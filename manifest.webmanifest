@@ -1,1 +1,1 @@
-{"name":"Bell Session - Kettlebell Training","short_name":"Bell Session","description":"Guided offline double kettlebell programs","start_url":"./","scope":"./","display":"standalone","background_color":"#172c29","theme_color":"#172c29","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{"name":"Bell Session","short_name":"Bell Session","start_url":"./","scope":"./","display":"standalone","background_color":"#101317","theme_color":"#101317","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
