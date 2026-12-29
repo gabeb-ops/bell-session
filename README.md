@@ -1,20 +1,18 @@
-# Bell Session v1.7
+# Bell Session v1.8 Audio Hotfix
 
-## Changes
-Removed Giant and Wolf. Added DFW Remix (12 alternating strength and accessory sessions, then light day and test), DFW 2.0 advanced ladder template (2-3-4-6-8), DFW Clean & Jerk variation, and StrongFirst Swiss Army Knife Hybrid 30-minute EMOM (medium/heavy/light rotation). ABF complex EMOM retained. Low, muted chime replaces high beep; completing sets is silent. Test chime under Settings.
+This is an **incremental update** for an existing v1.7 GitHub Pages installation. Do not delete other app files.
 
-## Important scope notes
-- Swiss Army Knife base complex: 1 double swing, 1 clean, 1 front squat, 1 military press every minute for 30 minutes. Medium is ~4 kg lighter per bell than heavy; light ~8 kg lighter. The published advanced 20% load-wave is not automated.
-- DFW Remix: 200 swings and 10 sets of pulls on accessory days. Bell weights for accessories may differ from the chosen reference pair.
-- DFW 2.0: the source specifies a 2-3-4-6-8 ladder for 10-15RM bells, but does not specify a full week-by-week cycle. This is a repeatable ladder template.
-- ABF: still an inspired schedule, not an official reproduction.
-- Local data is retained under the same browser storage key. No cloud sync. Back up before uninstalling or clearing site data.
-- Audio on locked/backgrounded mobile browsers is not guaranteed.
+## Upload
+Upload these six files to the **same repository root** as your existing `app.js` and `style.css`, replacing `index.html` and `sw.js`:
+- `index.html`, `sw.js`, `sound-patch.js`
+- `warm_wood.wav`, `soft_bell.wav`, `deep_gong.wav`
 
-## Deploy
-Extract all six application files plus README to the root of your existing GitHub Pages repository, replacing prior files. Visit your hosted URL in Edge with `?v=17` and verify the header reads v1.7. Do not clear site storage.
+Do **not** remove `app.js`, `style.css`, `icon.svg`, or `manifest.webmanifest`.
 
-## Sources
-- https://www.strongfirst.com/double-kettlebell-swiss-army-knife-hybrid-program/
-- https://www.reddit.com/r/Kettleballs/comments/s7fg1t/all_about_the_kettleballs_dfw_remix/
-- https://powercrafttraining.com/programs/dry-fighting-weight
+Open your GitHub Pages site with `?v=18`, confirm header v1.8, then go to Settings. Select Warm woodblock, Soft bell, or Deep gong and click **Play selected chime**. The old Test chime button is also redirected to the new audio playback.
+
+## Cause and changes
+The old Web Audio function returned before sound was produced when the browser's AudioContext was suspended. This update plays real, local WAV assets using HTMLAudioElement, with no early `AudioContext.state` check. A playback failure is shown as a diagnostic message. Sounds are lower pitched and softer; completing a round remains silent.
+
+## Limitations
+Tested by JavaScript syntax and WAV file validation, not physical Edge playback. Edge may still restrict scheduled playback when locked or backgrounded. Ensure Edge site sound permission is allowed and media volume is nonzero. Existing local workout data is unchanged.
