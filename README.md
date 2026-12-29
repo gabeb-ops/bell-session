@@ -1,14 +1,10 @@
-# Bell Session v1.5 — readability and DFW history
+# Bell Session v1.6 — five-program library and ABC EMOM
 
-- Larger typography throughout, prominent current-set instructions, and large completed-set / rep counters.
-- For DFW, each logged set represents one **paired rung**: perform the prescribed number of double clean & presses, then the same number of double front squats, then tap Complete.
-- DFW progress is now reported as **paired sets**, **clean & press repetitions**, and **front squat repetitions** separately. Bell weight is not multiplied into repetition counts.
-- History groups DFW sessions by their position in the three-session rotation (Ladders, Singles/Doubles, Volume) and lists each dated result for comparison.
-- Previous v1.4 history records may lack session identity and cannot always be classified; new v1.5 records include session index and label.
-- Preserves dark mode/orange accents, inventory fix, existing local storage key, and JSON backup/restore.
+Programs: DFW; ABF-inspired (20-minute ABC EMOM, self-paced press ladders); Iron Cardio (1-1-1 self-paced); The Giant (user-entered rep target); The Wolf (generic complex tracking). The Giant and Wolf are **tracking templates**, not copies of the paid training prescriptions. Refer to your purchased materials for exact progression.
 
-## Deploy
-Upload all seven files to the same GitHub Pages repository, replacing prior files. Visit your hosted URL in Edge with `?v=15` and confirm the header shows v1.5. Do not clear site data.
+ABC EMOM: one 2-clean/1-press/3-squat complex at the start of each minute; audible cue at each minute when audio is enabled and app remains active; one manually confirmed completion allowed per minute; rounds are not automatically logged. The app shows current minute, minute countdown, completed complexes, and unlogged minutes. Press ladders remain self-paced. The 20-minute ABF-inspired template is **not** an official Dan John schedule.
 
-## Important
-The ABF program remains an inspired template, not the official schedule. This build is syntax-checked but has not been field-tested on physical devices.
+The five-program library is a first functional integration. Iron Cardio Traveling 2s, Wolf exercise-by-exercise cues, and official Giant progression imports are not yet implemented. No claim of physical-device testing.
+
+## Update
+Upload all seven application files to your existing GitHub Pages repository, replacing prior versions. Open the site in Edge with `?v=16` and verify the header reads v1.6. Do not clear site storage. Export backups regularly.
