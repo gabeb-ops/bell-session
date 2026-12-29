@@ -1,15 +1,15 @@
-## Appearance
-Dark charcoal background, orange buttons and timer, high-contrast light text. The dark theme is always enabled, regardless of system appearance. The kettlebell inventory fix from v1.1 is included.
+# Bell Session v1.3 — Edge inventory repair
 
-# Bell Session v1.2 — dark mode and orange accents
+- Inventory submit no longer relies on FormData or crypto.randomUUID. It reads the weight and quantity inputs directly, validates both, and displays an explicit error if adding fails.
+- Dark charcoal/orange theme retained.
+- Visible v1.3 label in app header.
+- Service worker updated to network-first with a new cache version.
+- Same localStorage key as v1.1 and v1.2, so existing data is preserved on the same browser and origin.
 
-Fixed inventory addition by using a secure-context-independent ID generator. The previous release used `crypto.randomUUID()` directly, which can fail when the app is opened from a local file or an insecure context. The app now uses `crypto.randomUUID()` when available and a fallback otherwise.
+## Update
+Upload all application files to your existing GitHub Pages repository, replacing prior files. Wait for deployment. Open the hosted URL in Edge with `?v=13`, confirm the header shows v1.3, then try Bells > weight 24 > quantity 2 > Add kettlebells.
 
-## Install / update
-Extract the ZIP and upload **all five application files** to the root of your GitHub Pages repository, replacing the old files. In GitHub: Settings > Pages > Deploy from branch > main > /(root). Reopen the site online to update the offline cache. If an old installed copy persists, close it and reopen while online. **Do not clear browser site data or uninstall before exporting your workout backup.**
+Do not clear site data or uninstall before exporting a backup. If the app still shows an older version, check the GitHub repository's `index.html` and the deployed URL.
 
-## Test
-Bells > enter 24 kg and quantity 2 > Add kettlebells. Confirm the inventory shows 24 kg × 2 and the available pairs list includes 24 + 24 kg. Then visit Train and confirm the pair is selectable. Test adding a single 16 kg bell for a mixed pair.
-
-## Caveats
-This is a beta; not tested on physical devices. ABF is an inspired template, not the official schedule. Data is local and does not sync. Export a backup in Settings. This update preserves the existing `bell-session-state-v1` local storage key.
+## Notes
+This is a beta; not tested on physical Edge Android. ABF is an inspired template, not the official eight-week schedule. Data is local and not automatically synced.
