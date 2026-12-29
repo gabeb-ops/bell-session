@@ -1,15 +1,12 @@
-# Bell Session v1.3 — Edge inventory repair
+# Bell Session v1.4: inventory bug fix
 
-- Inventory submit no longer relies on FormData or crypto.randomUUID. It reads the weight and quantity inputs directly, validates both, and displays an explicit error if adding fails.
-- Dark charcoal/orange theme retained.
-- Visible v1.3 label in app header.
-- Service worker updated to network-first with a new cache version.
-- Same localStorage key as v1.1 and v1.2, so existing data is preserved on the same browser and origin.
+## Confirmed root cause
+The shared variable `f` was reassigned to the custom workout form after the kettlebell form listener was registered. When the listener ran, `f` was null, causing `Cannot read properties of null (reading querySelector)`.
+
+## Fix
+The inventory listener now closes over a dedicated constant `bellForm`, so subsequent form lookups cannot overwrite it. Dark mode/orange accents and existing storage key are preserved.
 
 ## Update
-Upload all application files to your existing GitHub Pages repository, replacing prior files. Wait for deployment. Open the hosted URL in Edge with `?v=13`, confirm the header shows v1.3, then try Bells > weight 24 > quantity 2 > Add kettlebells.
+Upload all seven files to the root of the same GitHub Pages repository, replacing prior files. Open your site in Edge with `?v=14`, confirm the heading reads v1.4, then enter 24 for weight and 2 for quantity under Bells. Do not clear site storage.
 
-Do not clear site data or uninstall before exporting a backup. If the app still shows an older version, check the GitHub repository's `index.html` and the deployed URL.
-
-## Notes
-This is a beta; not tested on physical Edge Android. ABF is an inspired template, not the official eight-week schedule. Data is local and not automatically synced.
+This build has passed JavaScript syntax checks but has not been field-tested on Edge Android or Windows.
