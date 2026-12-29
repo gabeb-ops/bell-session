@@ -1,12 +1,14 @@
-# Bell Session v1.4: inventory bug fix
+# Bell Session v1.5 — readability and DFW history
 
-## Confirmed root cause
-The shared variable `f` was reassigned to the custom workout form after the kettlebell form listener was registered. When the listener ran, `f` was null, causing `Cannot read properties of null (reading querySelector)`.
+- Larger typography throughout, prominent current-set instructions, and large completed-set / rep counters.
+- For DFW, each logged set represents one **paired rung**: perform the prescribed number of double clean & presses, then the same number of double front squats, then tap Complete.
+- DFW progress is now reported as **paired sets**, **clean & press repetitions**, and **front squat repetitions** separately. Bell weight is not multiplied into repetition counts.
+- History groups DFW sessions by their position in the three-session rotation (Ladders, Singles/Doubles, Volume) and lists each dated result for comparison.
+- Previous v1.4 history records may lack session identity and cannot always be classified; new v1.5 records include session index and label.
+- Preserves dark mode/orange accents, inventory fix, existing local storage key, and JSON backup/restore.
 
-## Fix
-The inventory listener now closes over a dedicated constant `bellForm`, so subsequent form lookups cannot overwrite it. Dark mode/orange accents and existing storage key are preserved.
+## Deploy
+Upload all seven files to the same GitHub Pages repository, replacing prior files. Visit your hosted URL in Edge with `?v=15` and confirm the header shows v1.5. Do not clear site data.
 
-## Update
-Upload all seven files to the root of the same GitHub Pages repository, replacing prior files. Open your site in Edge with `?v=14`, confirm the heading reads v1.4, then enter 24 for weight and 2 for quantity under Bells. Do not clear site storage.
-
-This build has passed JavaScript syntax checks but has not been field-tested on Edge Android or Windows.
+## Important
+The ABF program remains an inspired template, not the official schedule. This build is syntax-checked but has not been field-tested on physical devices.
